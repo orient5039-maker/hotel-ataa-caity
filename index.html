@@ -1,0 +1,579 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="title">فندق ومطعم مدينة العطاء السياحي - إقامتك المريحة في قلب النجف الأشرف</title>
+    <meta name="description"
+        content="فندق ومطعم مدينة العطاء السياحي، فندق 4 نجوم في النجف الأشرف بالقرب من مرقد الإمام علي (عليه السلام). نقدم أفضل الخدمات الفندقية والمرافق المتميزة.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-hotel logo-icon"></i>
+                <div class="logo-text">
+                    <h1 data-i18n="site_name_ar">مدينة العطاء السياحي</h1>
+                    <span data-i18n="site_name_en">Ataa City Hotel</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="#home" data-i18n="nav_home">الرئيسية</a>
+                <a href="#rooms" data-i18n="nav_rooms">شقق وغرف</a>
+                <a href="#amenities" data-i18n="nav_amenities">المرافق</a>
+                <a href="#gallery" data-i18n="nav_gallery">صور المرفق</a>
+                <a href="#booking" class="btn btn-primary" data-i18n="nav_book">احجز الآن</a>
+
+                <div class="lang-switch" style="display: flex; gap: 5px; margin-right: 15px;">
+                    <button id="btn-lang-ar" class="lang-btn active" onclick="switchLanguage('ar')">عربي</button>
+                    <button id="btn-lang-fa" class="lang-btn" onclick="switchLanguage('fa')">فارسی</button>
+                    <button id="btn-lang-en" class="lang-btn" onclick="switchLanguage('en')">English</button>
+                </div>
+            </nav>
+            <button class="mobile-menu-btn" id="menu-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <h1 class="hero-title animate-text" data-i18n="hero_title">فندق ومطعم مدينة العطاء السياحي</h1>
+            <p class="hero-subtitle animate-text delay-1" data-i18n="hero_subtitle">إقامتك المريحة في قلب النجف الأشرف
+            </p>
+            <p class="hero-desc animate-text delay-2" data-i18n="hero_desc">تمتع بالهدوء والروحانية بفضل موقعنا
+                الاستراتيجي في المدينة
+                القديمة، بالقرب من مرقد الإمام علي (عليه السلام)</p>
+            <div class="hero-actions animate-text delay-3">
+                <a href="#booking" class="btn btn-primary btn-large" data-i18n="btn_book_room">احجز غرفتك الآن</a>
+                <a href="https://wa.me/9647869347466" target="_blank" class="btn btn-outline btn-large">
+                    <i class="fa-brands fa-whatsapp"></i><span data-i18n="btn_contact"> تواصل معنا</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facility Gallery -->
+    <section id="gallery" class="section gallery-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 data-i18n="gallery_title">صور الاطلاع مرفق السياحي</h2>
+                <div class="divider"></div>
+                <p data-i18n="gallery_desc">اطلع على مرافق فندقنا الفاخرة من لوبي وغرف وممرات مجهزة بأعلى المعايير.</p>
+            </div>
+            <div class="facility-slider">
+                <button class="slider-btn slider-prev" id="sliderPrev" aria-label="السابق">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <div class="slider-track-wrap">
+                    <div class="slider-track" id="sliderTrack">
+                        <div class="slide">
+                            <img src="images/facility_1.jpg" alt="لوبي الفندق - الصالة الرئيسية">
+                            <div class="slide-caption" data-i18n="slide_1">الصالة الرئيسية للفندق</div>
+                        </div>
+                        <div class="slide">
+                            <img src="images/facility_2.jpg" alt="منطقة الاستقبال والجلوس">
+                            <div class="slide-caption" data-i18n="slide_2">منطقة الاستقبال والانتظار</div>
+                        </div>
+                        <div class="slide">
+                            <img src="images/facility_3.jpg" alt="ممرات الفندق">
+                            <div class="slide-caption" data-i18n="slide_3">ممرات الفندق المجهزة</div>
+                        </div>
+                        <div class="slide">
+                            <img src="images/facility_4.jpg" alt="غرفة مزدوجة">
+                            <div class="slide-caption" data-i18n="slide_4">غرفة مزدوجة فاخرة</div>
+                        </div>
+                        <div class="slide">
+                            <img src="images/restaurant_1.jpg" alt="مطعم الفندق - طاقم العمل">
+                            <div class="slide-caption">مطعم الفندق الفاخر</div>
+                        </div>
+                        <div class="slide">
+                            <img src="images/restaurant_2.jpg" alt="قاعة المطعم مع الزبائن">
+                            <div class="slide-caption">قاعة الطعام الرئيسية</div>
+                        </div>
+                        <div class="slide">
+                            <img src="images/restaurant_3.jpg" alt="قاعة المطعم الداخلية">
+                            <div class="slide-caption">الديكور الداخلي للمطعم</div>
+                        </div>
+                        <div class="slide">
+                            <img src="images/restaurant_4.jpg" alt="الدرج الفاخر ومطعم الطابق الثاني">
+                            <div class="slide-caption">المطعم متعدد الطوابق</div>
+                        </div>
+                        <div class="slide">
+                            <img src="images/restaurant_5.jpg" alt="بوفيه الفطور">
+                            <div class="slide-caption">بوفيه الفطور الصباحي المفتوح</div>
+                        </div>
+
+                        <div class="slide">
+                            <img src="images/facility_6.jpg" alt="ردهة الفندق">
+                            <div class="slide-caption" data-i18n="slide_6">ردهة الفندق الفاخرة</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-btn slider-next" id="sliderNext" aria-label="التالي">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+            </div>
+            <div class="slider-dots" id="sliderDots"></div>
+        </div>
+    </section>
+
+    <!-- Rooms -->
+    <section id="rooms" class="section rooms-bg">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 data-i18n="rooms_title">الغرف والأسعار</h2>
+                <div class="divider"></div>
+                <p data-i18n="rooms_desc">نوفر خيارات إقامة مريحة ومتنوعة تناسب جميع العوائل والزوار مع خدمة 4 نجوم.</p>
+            </div>
+
+            <div class="rooms-grid">
+                <!-- Single Room -->
+                <div class="room-card">
+                    <div class="room-img-container">
+                        <img src="images/real_room.jpg" alt="غرفة فردية" class="room-img" id="img-single">
+                        <div class="room-badge" data-i18n="price_single">25,000 د.ع / ليلة</div>
+                    </div>
+                    <div class="room-info">
+                        <h3 data-i18n="room_single">غرفة فردية</h3>
+                        <p class="room-desc" data-i18n="desc_single">مثالية للمسافر المفرد، توفر هدوءاً وراحة تامة
+                            وتجهيزات متكاملة.</p>
+                        <ul class="room-features">
+                            <li><i class="fa-solid fa-bed"></i><span data-i18n="bed_single"> سرير واحد</span></li>
+                            <li><i class="fa-solid fa-wifi"></i><span data-i18n="wifi"> إنترنت مجاني</span></li>
+                            <li><i class="fa-solid fa-tv"></i><span data-i18n="tv"> شاشة ذكية</span></li>
+                            <li><i class="fa-solid fa-mug-hot"></i><span data-i18n="coffee"> ضيافة مجانية</span></li>
+                        </ul>
+                        <button class="btn btn-primary btn-block select-room-btn" data-room="single" data-price="50000"
+                            data-i18n="btn_select_room">اختيار الغرفة</button>
+                    </div>
+                </div>
+
+                <!-- Double Room -->
+                <div class="room-card">
+                    <div class="room-img-container">
+                        <img src="images/real_room.jpg" alt="غرفة زوجية" class="room-img" id="img-double">
+                        <div class="room-badge" data-i18n="price_double">35,000 د.ع / ليلة</div>
+                    </div>
+                    <div class="room-info">
+                        <h3 data-i18n="room_double">غرفة زوجية</h3>
+                        <p class="room-desc" data-i18n="desc_double">غرفة مريحة مزودة بسريرين مفردين أو سرير مزدوج كبير.
+                        </p>
+                        <ul class="room-features">
+                            <li><i class="fa-solid fa-bed"></i><span data-i18n="bed_double"> سرير مزدوج / 2 مفرد</span>
+                            </li>
+                            <li><i class="fa-solid fa-wifi"></i><span data-i18n="wifi"> إنترنت مجاني</span></li>
+                            <li><i class="fa-solid fa-tv"></i><span data-i18n="tv"> شاشة ذكية</span></li>
+                            <li><i class="fa-solid fa-bath"></i><span data-i18n="bath"> حمام خاص</span></li>
+                        </ul>
+                        <button class="btn btn-primary btn-block select-room-btn" data-room="double" data-price="65000"
+                            data-i18n="btn_select_room">اختيار الغرفة</button>
+                    </div>
+                </div>
+
+                <!-- Triple Room -->
+                <div class="room-card">
+                    <div class="room-img-container">
+                        <img src="images/triple_room.jpg" alt="غرفة ثلاثية" class="room-img" id="img-triple">
+                        <div class="room-badge" data-i18n="price_triple">50,000 د.ع / ليلة</div>
+                    </div>
+                    <div class="room-info">
+                        <h3 data-i18n="room_triple">غرفة ثلاثية</h3>
+                        <p class="room-desc" data-i18n="desc_triple">مساحة واسعة تناسب العوائل الصغيرة مع أفضل الخدمات
+                            الفندقية.</p>
+                        <ul class="room-features">
+                            <li><i class="fa-solid fa-bed"></i><span data-i18n="bed_triple"> 3 أسرة مفردة</span></li>
+                            <li><i class="fa-solid fa-wifi"></i><span data-i18n="wifi"> إنترنت مجاني</span></li>
+                            <li><i class="fa-solid fa-snowflake"></i><span data-i18n="ac"> تكييف مركزي</span></li>
+                            <li><i class="fa-solid fa-vault"></i><span data-i18n="safe"> خزنة آمنة</span></li>
+                        </ul>
+                        <button class="btn btn-primary btn-block select-room-btn" data-room="triple" data-price="75000"
+                            data-i18n="btn_select_room">اختيار الغرفة</button>
+                    </div>
+                </div>
+
+                <!-- Quad Room -->
+                <div class="room-card">
+                    <div class="room-img-container">
+                        <img src="images/quad_room.jpg" alt="غرفة رباعية" class="room-img" id="img-quad">
+                        <div class="room-badge" data-i18n="price_quad">75,000 د.ع / ليلة</div>
+                    </div>
+                    <div class="room-info">
+                        <h3 data-i18n="room_quad">غرفة رباعية</h3>
+                        <p class="room-desc" data-i18n="desc_quad">مثالية للعوائل المتوسطة، مجهزة بأربعة أسرة مريحة
+                            وكافة وسائل الراحة.</p>
+                        <ul class="room-features">
+                            <li><i class="fa-solid fa-bed"></i><span data-i18n="bed_quad"> 4 أسرة مفردة</span></li>
+                            <li><i class="fa-solid fa-wifi"></i><span data-i18n="wifi"> إنترنت مجاني</span></li>
+                            <li><i class="fa-solid fa-snowflake"></i><span data-i18n="ac"> تكييف مركزي</span></li>
+                            <li><i class="fa-solid fa-bath"></i><span data-i18n="bath"> حمام خاص</span></li>
+                        </ul>
+                        <button class="btn btn-primary btn-block select-room-btn" data-room="quad" data-price="100000"
+                            data-i18n="btn_select_room">اختيار الغرفة</button>
+                    </div>
+                </div>
+
+                <!-- Family Room -->
+                <div class="room-card">
+                    <div class="room-img-container">
+                        <img src="images/family_room_real.jpg" alt="غرفة خماسية" class="room-img" id="img-family">
+                        <div class="room-badge" data-i18n="price_family">100,000 د.ع / ليلة</div>
+                    </div>
+                    <div class="room-info">
+                        <h3 data-i18n="room_family">غرفة خماسية (جناح عائلي)</h3>
+                        <p class="room-desc" data-i18n="desc_family">جناح عائلي فاخر مصمم لتوفير راحة مطلقة للعوائل
+                            الكبيرة والمجموعات.</p>
+                        <ul class="room-features">
+                            <li><i class="fa-solid fa-bed"></i><span data-i18n="bed_family"> 5 أسرة</span></li>
+                            <li><i class="fa-solid fa-couch"></i><span data-i18n="sofa"> منطقة جلوس</span></li>
+                            <li><i class="fa-solid fa-utensils"></i><span data-i18n="fridge"> ثلاجة صغيرة</span></li>
+                            <li><i class="fa-solid fa-bath"></i><span data-i18n="bath_luxury"> حمام فاخر</span></li>
+                        </ul>
+                        <button class="btn btn-primary btn-block select-room-btn" data-room="family" data-price="125000"
+                            data-i18n="btn_select_room">اختيار الغرفة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities -->
+    <section id="amenities" class="section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2 data-i18n="amenities_title">الخدمات والمرافق</h2>
+                <div class="divider"></div>
+                <p data-i18n="amenities_desc">نعمل على توفير كافة الخدمات لضمان إقامة لا تُنسى في فندق ومطعم مدينة
+                    العطاء السياحي.</p>
+            </div>
+
+            <div class="amenities-grid">
+                <div class="amenity-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-utensils"></i></div>
+                    <h3 data-i18n="rest_title">مطعم داخلي</h3>
+                    <p data-i18n="rest_desc">يقدم مطعمنا أشهى المأكولات العراقية والشرقية المعدة بأيدي أمهر الطهاة
+                        يومياً، لضمان تجربة طعام فريدة.</p>
+                    <div class="buffet-note" data-i18n="rest_buffet">* يوجد فطور صباحي بوفيه مفتوح</div>
+                    <div class="buffet-gallery">
+                        <img src="images/buffet1.jpg" alt="Breakfast Buffet 1">
+                        <img src="images/buffet2.jpg" alt="Breakfast Buffet 2">
+                        <img src="images/buffet3.jpg" alt="Breakfast Buffet 3">
+                    </div>
+                </div>
+                <div class="amenity-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-wifi"></i></div>
+                    <h3 data-i18n="wifi_title">إنترنت مجاني وسريع</h3>
+                    <p data-i18n="wifi_desc">ابقَ على اتصال دائماً مع خدمة الواي فاي (High-Speed Wi-Fi) المتاحة مجاناً
+                        في جميع غرف ومرافق الفندق.</p>
+                </div>
+                <div class="amenity-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-mosque"></i></div>
+                    <h3 data-i18n="prox_title">موقع الفندق عن الحرم</h3>
+                    <p data-i18n="prox_desc">يقع في شارع الامام علي (ع) ويبعد مسافة 400 متر عن الحرم المطهر باتجاه السوق
+                        الكبير</p>
+                </div>
+                <div class="amenity-card warning-card">
+                    <div class="icon-wrapper alert-icon">
+                        <i class="fa-solid fa-car-side"></i>
+                        <i class="fa-solid fa-slash overlay-slash"></i>
+                    </div>
+                    <h3 data-i18n="warn_title">تنويه هام: لا يوجد موقف سيارات</h3>
+                    <p data-i18n="warn_desc">نظراً لموقعنا الاستراتيجي والمميز في قلب المدينة القديمة القريب جداً من
+                        المرقد الشريف، نعتذر عن توفير موقف للسيارات (No Parking).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="booking" class="section booking-bg">
+        <div class="container booking-container">
+            <div class="booking-content">
+                <div class="section-header text-right">
+                    <h2 data-i18n="booking_title">إتمام الحجز</h2>
+                    <div class="divider text-right-divider"></div>
+                    <p data-i18n="booking_desc">يرجى تعبئة النموذج أدناه لاحتساب التكلفة الإجمالية وتأكيد حجزك.</p>
+                </div>
+
+                <div class="booking-layout">
+                    <form id="main-booking-form" class="main-form text-right">
+                        <div class="form-row">
+                            <div class="form-group-main">
+                                <label for="checkin"><span data-i18n="form_checkin">تاريخ الوصول </span><span
+                                        class="req">*</span></label>
+                                <input type="date" id="checkin" required>
+                            </div>
+                            <div class="form-group-main">
+                                <label for="checkout"><span data-i18n="form_checkout">تاريخ المغادرة </span><span
+                                        class="req">*</span></label>
+                                <input type="date" id="checkout" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group-main">
+                                <label for="room-type"><span data-i18n="form_roomtype">نوع الغرفة </span><span
+                                        class="req">*</span></label>
+                                <select id="room-type" required>
+                                    <option value="" disabled selected data-i18n="form_room_select">اختر الغرفة...
+                                    </option>
+                                    <option value="50000" data-i18n-room="room_single" data-i18n-price="price_single">
+                                        غرفة فردية</option>
+                                    <option value="65000" data-i18n-room="room_double" data-i18n-price="price_double">
+                                        غرفة زوجية</option>
+                                    <option value="75000" data-i18n-room="room_triple" data-i18n-price="price_triple">
+                                        غرفة ثلاثية</option>
+                                    <option value="100000" data-i18n-room="room_quad" data-i18n-price="price_quad">غرفة
+                                        رباعية</option>
+                                    <option value="125000" data-i18n-room="room_family" data-i18n-price="price_family">
+                                        غرفة خماسية</option>
+                                </select>
+                            </div>
+                            <div class="form-group-main">
+                                <label for="guests"><span data-i18n="form_guests">عدد الأفراد </span><span
+                                        class="req">*</span></label>
+                                <input type="number" id="guests" min="1" value="1" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group-main full-width">
+                            <label for="name"><span data-i18n="form_name">الاسم الكامل </span><span
+                                    class="req">*</span></label>
+                            <input type="text" id="name" placeholder="محمد أحمد..." required>
+                        </div>
+
+                        <div class="form-group-main full-width">
+                            <label for="phone"><span data-i18n="form_phone">رقم الهاتف (واتساب) </span><span
+                                    class="req">*</span></label>
+                            <div class="phone-input-group">
+                                <div class="country-select-wrap">
+                                    <select id="country-code" class="country-code-select">
+                                        <option value="+964" data-flag="🇮🇶">🇮🇶 +964</option>
+                                        <option value="+98" data-flag="🇮🇷">🇮🇷 +98</option>
+                                        <option value="+966" data-flag="🇸🇦">🇸🇦 +966</option>
+                                        <option value="+965" data-flag="🇰🇼">🇰🇼 +965</option>
+                                        <option value="+971" data-flag="🇦🇪">🇦🇪 +971</option>
+                                        <option value="+973" data-flag="🇧🇭">🇧🇭 +973</option>
+                                        <option value="+974" data-flag="🇶🇦">🇶🇦 +974</option>
+                                        <option value="+968" data-flag="🇴🇲">🇴🇲 +968</option>
+                                        <option value="+962" data-flag="🇯🇴">🇯🇴 +962</option>
+                                        <option value="+963" data-flag="🇸🇾">🇸🇾 +963</option>
+                                        <option value="+961" data-flag="🇱🇧">🇱🇧 +961</option>
+                                        <option value="+90" data-flag="🇹🇷">🇹🇷 +90</option>
+                                        <option value="+44" data-flag="🇬🇧">🇬🇧 +44</option>
+                                        <option value="+1" data-flag="🇺🇸">🇺🇸 +1</option>
+                                        <option value="+49" data-flag="🇩🇪">🇩🇪 +49</option>
+                                        <option value="+33" data-flag="🇫🇷">🇫🇷 +33</option>
+                                    </select>
+                                </div>
+                                <input type="tel" id="phone" class="phone-number-input" placeholder="07869347466"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div class="form-group-main full-width payment-methods">
+                            <label><span data-i18n="form_payment">طريقة الدفع </span><span class="req">*</span></label>
+                            <div class="payment-options">
+                                <label class="payment-card">
+                                    <input type="radio" name="payment" value="cash" checked>
+                                    <div class="payment-content">
+                                        <i class="fa-solid fa-money-bill-wave"></i>
+                                        <span data-i18n="pay_cash">نقداً عند الوصول</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large btn-block" style="margin-top:20px;"
+                            data-i18n="btn_confirm">تأكيد الحجز المبدئي</button>
+                    </form>
+
+                    <div class="booking-summary text-right">
+                        <h3 data-i18n="summary_title">ملخص الحجز</h3>
+                        <div class="summary-details">
+                            <div class="summary-item">
+                                <span data-i18n="summary_nights">عدد الليالي:</span>
+                                <span id="summary-nights">0 ليلة</span>
+                            </div>
+                            <div class="summary-item">
+                                <span data-i18n="summary_price">سعر الغرفة/الليلة:</span>
+                                <span id="summary-price">0 د.ع</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-total">
+                                <span data-i18n="summary_total">الإجمالي:</span>
+                                <span id="summary-total" class="total-price">0 د.ع</span>
+                            </div>
+                        </div>
+                        <div class="contact-card mt-4">
+                            <h4 data-i18n="contact_title">هل تحتاج للمساعدة؟</h4>
+                            <p data-i18n="contact_desc">تواصل معنا مباشرة عبر الواتساب لتأكيد الحجوزات السريعة.</p>
+                            <a href="https://wa.me/9647869347466" target="_blank" class="whatsapp-btn">
+                                <i class="fa-brands fa-whatsapp"></i> <span dir="ltr">+964 786 934 7466</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer text-right">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-hotel logo-icon"></i>
+                    <h2 data-i18n="site_name_ar">مدينة العطاء السياحي</h2>
+                </div>
+                <p data-i18n="footer_desc">إقامتك المريحة في قلب النجف الأشرف. نضمن لك تجربة روحانية وهادئة بأفضل
+                    الخدمات الفندقية الحديثة.</p>
+            </div>
+
+            <div class="footer-col">
+                <h3 data-i18n="footer_links">روابط سريعة</h3>
+                <ul>
+                    <li><a href="#home" data-i18n="nav_home">الرئيسية</a></li>
+                    <li><a href="#rooms" data-i18n="nav_rooms">الغرف والأسعار</a></li>
+                    <li><a href="#amenities" data-i18n="nav_amenities">المرافق والخدمات</a></li>
+                    <li><a href="#booking" data-i18n="nav_book">طلب حجز</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-info">
+                <h3 data-i18n="footer_contact">معلومات التواصل</h3>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot"></i><span data-i18n="footer_address"> شارع الإمام علي،
+                            المدينة القديمة، النجف الأشرف، العراق.</span></li>
+                    <li><i class="fa-solid fa-phone"></i> <span dir="ltr">+964 786 934 7466</span></li>
+                    <li><i class="fa-solid fa-envelope"></i> info@ataacityhotel.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-i18n="footer_copy">&copy; 2024 فندق ومطعم مدينة العطاء السياحي. تصميم وتطوير بأحدث التقنيات.</p>
+        </div>
+    </footer>
+
+
+    <!-- Invoice Modal -->
+    <div id="invoiceModal" class="invoice-modal">
+        <div class="invoice-overlay" onclick="closeInvoice()"></div>
+        <div class="invoice-wrapper">
+            <div class="invoice-box" id="invoicePrintArea">
+                <div class="inv-header">
+                    <div class="inv-logo-area">
+                        <i class="fa-solid fa-hotel inv-hotel-icon"></i>
+                        <div>
+                            <h2 class="inv-hotel-name">فندق ومطعم مدينة العطاء السياحي</h2>
+                            <p class="inv-hotel-sub">Ataa City Hotel &amp; Restaurant &#9733;&#9733;&#9733;&#9733;</p>
+                        </div>
+                    </div>
+                    <div class="inv-title-area">
+                        <h1 class="inv-title">فاتورة حجز</h1>
+                        <p class="inv-number">رقم: <span id="inv-num"></span></p>
+                        <p class="inv-date">التاريخ: <span id="inv-date"></span></p>
+                    </div>
+                </div>
+                <div class="inv-divider"></div>
+                <div class="inv-section">
+                    <h3 class="inv-section-title"><i class="fa-solid fa-user"></i> بيانات النزيل</h3>
+                    <div class="inv-grid">
+                        <div class="inv-field"><span class="inv-label">الاسم الكامل</span><span class="inv-value"
+                                id="inv-name"></span></div>
+                        <div class="inv-field"><span class="inv-label">رقم الهاتف</span><span class="inv-value"
+                                id="inv-phone" dir="ltr"></span></div>
+                        <div class="inv-field"><span class="inv-label">عدد الأفراد</span><span class="inv-value"
+                                id="inv-guests"></span></div>
+                        <div class="inv-field"><span class="inv-label">طريقة الدفع</span><span class="inv-value"
+                                id="inv-payment"></span></div>
+                    </div>
+                </div>
+                <div class="inv-section">
+                    <h3 class="inv-section-title"><i class="fa-solid fa-bed"></i> تفاصيل الإقامة</h3>
+                    <div class="inv-grid">
+                        <div class="inv-field"><span class="inv-label">نوع الغرفة</span><span class="inv-value"
+                                id="inv-room"></span></div>
+                        <div class="inv-field"><span class="inv-label">تاريخ الوصول</span><span class="inv-value"
+                                id="inv-checkin" dir="ltr"></span></div>
+                        <div class="inv-field"><span class="inv-label">تاريخ المغادرة</span><span class="inv-value"
+                                id="inv-checkout" dir="ltr"></span></div>
+                        <div class="inv-field"><span class="inv-label">عدد الليالي</span><span class="inv-value"
+                                id="inv-nights"></span></div>
+                    </div>
+                </div>
+                <div class="inv-section">
+                    <h3 class="inv-section-title"><i class="fa-solid fa-file-invoice-dollar"></i> تفاصيل المبلغ</h3>
+                    <table class="inv-table">
+                        <thead>
+                            <tr>
+                                <th>البيان</th>
+                                <th>الليالي</th>
+                                <th>السعر/ليلة</th>
+                                <th>الإجمالي</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td id="inv-table-room"></td>
+                                <td id="inv-table-nights"></td>
+                                <td id="inv-table-price"></td>
+                                <td id="inv-table-total"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="inv-total-row">
+                    <span>المبلغ الإجمالي</span>
+                    <span class="inv-grand-total" id="inv-grand-total"></span>
+                </div>
+                <div class="inv-status-badge">
+                    <i class="fa-solid fa-clock"></i> الحجز قيد المراجعة
+                </div>
+
+                <div class="inv-footer-note">
+                    <p><i class="fa-solid fa-location-dot"></i> شارع الإمام علي، المدينة القديمة، النجف الأشرف</p>
+                    <p><i class="fa-solid fa-phone"></i> <span dir="ltr">+964 786 934 7466</span></p>
+                    <p class="inv-thank">شكراً لاختياركم فندق ومطعم مدينة العطاء السياحي</p>
+                </div>
+            </div>
+            <div class="inv-actions no-print">
+                <button class="inv-btn inv-btn-print" onclick="printInvoice()"><i class="fa-solid fa-print"></i>
+                    طباعة</button>
+                <button class="inv-btn inv-btn-share" onclick="shareInvoice()"><i class="fa-solid fa-share-nodes"></i>
+                    مشاركة</button>
+                <button class="inv-btn inv-btn-whatsapp" onclick="shareWhatsApp()"><i class="fa-brands fa-whatsapp"></i>
+                    واتساب</button>
+                <button class="inv-btn inv-btn-close" onclick="closeInvoice()"><i class="fa-solid fa-xmark"></i>
+                    إغلاق</button>
+            </div>
+        </div>
+    </div>
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="js/lang.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
